@@ -1,45 +1,25 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono, Teko, Roboto } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const teko = Teko({
-  variable: "--font-teko",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"], 
-});
-
-const roboto = Roboto({
-  variable: "--font-roboto",
-  subsets: ["latin"],
-  weight: ["400", "700"], 
-});
+// Mesmas fontes do site do NARA
+const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Portfólio - Júlio César", 
-  description: "Portfólio de Desenvolvedor FullStack", 
+  title: "Júlio César · Discografia",
+  description:
+    "Portfólio de Júlio César Costa da Silva, desenvolvedor full-stack e gestor do NARA. Cada seção é um álbum.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: "#fff8f1",
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="pt-BR" 
-      className={`${geistSans.variable} ${geistMono.variable} ${teko.variable} ${roboto.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="pt-BR" className={`${geist.variable} ${geistMono.variable} antialiased`}>
+      <body>{children}</body>
     </html>
   );
 }

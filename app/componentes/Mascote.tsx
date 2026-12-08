@@ -1,48 +1,14 @@
-import iconeGitHub from '@/public/github.svg'
-import iconeDev from '@/public/dev.svg'
-import iconeInstagram from '@/public/instagram.svg'
-import Image from 'next/image'
-
-
-function scrollSuave(id: string, duracao = 1200) {
-    const elemento = document.getElementById(id)
-    if (!elemento) return
-
-    const inicioY = window.scrollY
-    const destinoY = elemento.getBoundingClientRect().top + window.scrollY
-    const distancia = destinoY - inicioY
-    let inicioTempo:number = 0
-
-    function easeInOutQuad(t: number) {
-        return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2
-    }
-
-    function passo(tempoAtual: number) {
-        if (inicioTempo === 0) inicioTempo = tempoAtual
-        const decorrido = tempoAtual - inicioTempo
-        const progresso = Math.min(decorrido / duracao, 1)
-        window.scrollTo(0, inicioY + distancia * easeInOutQuad(progresso))
-        if (decorrido < duracao) {
-        requestAnimationFrame(passo)
-        }
-    }
-
-    requestAnimationFrame(passo)
-}
-
-export default function Home(){
-    const irPara = (e: any, id: string) => {
-        e.preventDefault()
-        scrollSuave(id, 1200) 
-    }
-    return (
-        <section className="w-full h-screen bg-[rgb(233,230,225)] grid grid-cols-1 md:grid-cols-2" id='home'>
-            <article className="flex justify-center items-center flex-col h-screen">
-            <svg xmlns="http://www.w3.org/2000/svg" version="1.0" width="200pt" height="200pt" viewBox="0 0 1130.000000 928.000000" preserveAspectRatio="xMidYMid meet" className='text-[#5E8A75]'>
-                <metadata>
-                Created by potrace 1.16, written by Peter Selinger 2001-2019
-                </metadata>
-                <g transform="translate(0.000000,928.000000) scale(0.100000,-0.100000)" fill="currentColor" stroke="none">
+/** Mascote do Julio (traço vetorial). */
+export default function Mascote({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 1130 928"
+      preserveAspectRatio="xMidYMid meet"
+      className={className}
+      aria-hidden="true"
+    >
+      <g transform="translate(0.000000,928.000000) scale(0.100000,-0.100000)" fill="currentColor" stroke="none">
                 <path d="M5833 8273 c-13 -32 -14 -63 -9 -183 10 -213 45 -355 80 -320 28 28 23 442 -5 513 -17 40 -47 35 -66 -10z"/>
                 <path d="M7164 8068 c-40 -36 -204 -278 -253 -375 -35 -70 -40 -113 -14 -113 30 0 135 121 235 270 126 190 136 215 89 239 -17 9 -26 6 -57 -21z"/>
                 <path d="M4004 7736 c-23 -17 -15 -47 34 -121 43 -67 199 -257 240 -294 81 -71 117 -87 129 -55 9 24 -24 86 -89 166 -32 40 -85 107 -118 148 -63 81 -135 154 -162 163 -9 3 -24 0 -34 -7z"/>
@@ -100,71 +66,6 @@ export default function Home(){
                 <path d="M5276 1868 c-3 -7 -7 -54 -10 -104 -8 -125 -32 -195 -104 -300 -33 -49 -66 -109 -72 -134 -29 -108 26 -250 96 -250 12 0 24 -6 27 -13 3 -7 38 -30 79 -51 65 -33 84 -38 144 -38 81 0 132 17 225 78 144 95 230 217 245 350 6 45 4 55 -11 60 -22 9 -31 -6 -39 -62 -6 -46 -34 -108 -70 -157 -46 -64 -251 -207 -296 -207 -17 0 -11 93 10 139 25 54 25 71 1 71 -34 0 -63 -56 -75 -142 l-10 -79 -31 7 c-16 3 -52 18 -80 33 -50 26 -50 27 -47 71 2 30 13 59 33 88 33 48 36 70 12 79 -25 10 -71 -51 -91 -122 l-18 -60 -20 30 c-15 23 -19 47 -19 110 0 80 0 81 46 145 63 89 88 141 105 219 24 114 15 251 -16 251 -6 0 -12 -6 -14 -12z"/>
                 <path d="M6382 1618 c-24 -24 -11 -51 63 -124 59 -58 95 -83 168 -118 143 -70 313 -109 343 -79 35 36 8 142 -52 202 -37 36 -46 41 -59 31 -21 -17 -19 -25 15 -64 32 -36 65 -104 55 -114 -9 -10 -121 17 -206 49 -87 34 -175 93 -259 175 -44 42 -58 52 -68 42z"/>
                 </g>
-            </svg>
-
-            <h1 className="text-[#2B475C] font-semibold font-teko text-4xl">JULIO CESAR</h1>
-            <p className="text-[#2B475C] font-bold font-roboto">Do hardware à nuvem: construindo ecossistemas</p>
-            </article>
-            <article className="bg-[#2B475C] flex flex-col px-30 py-7 gap-70">
-            <nav className="grid grid-cols-4 text-white text-xl font-roboto font-semibold">
-                <a href='#home' className='hover:text-[#5E8A75] transition-colors duration-500' onClick={(e) => irPara(e, 'home')}>Home</a>
-                <a href='#sobre' className='hover:text-[#5E8A75] transition-colors duration-500' onClick={(e) => irPara(e, 'sobre')}>Sobre</a>
-                <a href='#projetos' className='hover:text-[#5E8A75] transition-colors duration-500' onClick={(e) => irPara(e, 'projetos')}>Projetos</a>
-                <a href='#contato' className='hover:text-[#5E8A75] transition-colors duration-500' onClick={(e) => irPara(e, 'contato')}>Contato</a>
-            </nav>
-            <section className="flex flex-col gap-70">
-                <main className="flex flex-col gap-5">
-                <h2 className="font-roboto font-bold text-white text-4xl">Olá, tudo bem?</h2>
-                <p className="text-white font-roboto">
-                    Sou o Julio, desenvolvedor FullStack e Analista de Dados. Gosto de transformar
-                    problemas complexos em soluções simples e bem estruturadas. Minha jornada começou
-                    estudando lógica de programação, eletrônica e sistemas embarcados na UEMA, e hoje transito
-                    entre camadas bem diferentes de um mesmo ecossistema: do firmware em ESP32/Arduino que lê
-                    sensores em tempo real, passando por APIs em Spring Boot e FastAPI, até dashboards e
-                    pipelines de dados em produção na nuvem. Já ajudei a estruturar projetos de dados para
-                    o Ministério Público do Maranhão através do grupo de pesquisa NARA, e continuo
-                    buscando novos desafios técnicos — no momento, estou em busca de uma oportunidade
-                    de estágio onde eu possa aplicar e evoluir tudo isso na prática.
-                </p>
-                </main>
-                <section className='flex flex-col gap-7'>
-                <nav className='flex gap-5 invisible md:visible'>
-                    <a href="https://github.com/JulioCesra" target="_blank" rel="noopener noreferrer" className="hover:scale-110 transition-transform">
-                    <Image 
-                        src={iconeGitHub} 
-                        alt="GitHub" 
-                        width={30} 
-                        height={30} 
-                        unoptimized 
-                        className="invert"
-                    />
-                    </a>
-
-                    <a href="https://dev.to/juliocesra" target="_blank" rel="noopener noreferrer" className="hover:scale-110 transition-transform">
-                    <Image 
-                        src={iconeDev} 
-                        alt="Dev.to" 
-                        width={30} 
-                        height={30} 
-                        unoptimized 
-                        className="invert"
-                    />
-                    </a>
-
-                    <a href="https://www.instagram.com/littlejulc/" target="_blank" rel="noopener noreferrer" className="hover:scale-110 transition-transform">
-                    <Image 
-                        src={iconeInstagram} 
-                        alt="Instagram" 
-                        width={30} 
-                        height={30} 
-                        unoptimized 
-                        className="invert"
-                    />
-                    </a>
-                </nav>
-                </section>
-            </section>
-            </article>
-        </section>
-    )
+    </svg>
+  );
 }

@@ -1,8 +1,137 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-geist-sans), sans-serif;
-  --font-mono: var(--font-geist-mono), monospace;
-  --font-teko: var(--font-teko), sans-serif;
-  --font-roboto: var(--font-roboto), sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Paleta de banda: rosa, amarelo, azul e vermelho sobre papel creme */
+  --color-papel: #fff8f1;
+  --color-papel-2: #fbeee3;
+  --color-tinta: #1d1a1f;
+  --color-rosa: #f49ac1;
+  --color-rosa-claro: #ffd6e7;
+  --color-amarelo: #ffd23f;
+  --color-azul: #4a7bd0;
+  --color-vermelho: #e5484d;
+  --color-nara: #ffa62b;
+
+  --ease-disco: cubic-bezier(0.65, 0, 0.2, 1);
+  --ease-mola: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html {
+  background: var(--color-papel);
+  color: var(--color-tinta);
+}
+
+body {
+  min-height: 100dvh;
+}
+
+::selection {
+  background: var(--color-rosa);
+  color: var(--color-tinta);
+}
+
+/* Papel quadriculado de caderno */
+.caderno {
+  background-color: var(--color-papel);
+  background-image:
+    linear-gradient(rgb(74 123 208 / 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(74 123 208 / 0.09) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Retícula (halftone) */
+.reticula {
+  background-image: radial-gradient(currentColor 1.2px, transparent 1.4px);
+  background-size: 9px 9px;
+}
+
+/* Fita adesiva com pontas rasgadas */
+.fita {
+  background: rgb(255 255 255 / 0.6);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+  clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 0, 88% 0, 92% 12%, 96% 0, 100% 10%, 100% 90%, 96% 100%, 92% 88%, 88% 100%, 12% 100%, 8% 90%, 4% 100%, 0 92%);
+}
+
+/* Sulcos do vinil */
+.sulcos {
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 31%, rgb(255 255 255 / 0.04) 31.5% 32%, transparent 32.5%),
+    repeating-radial-gradient(circle at 50% 50%, #151216 0 1.5px, #221d24 1.5px 3px);
+}
+.brilho-vinil {
+  background: conic-gradient(from 30deg, transparent 0 12%, rgb(255 255 255 / 0.18) 16%, transparent 22% 62%, rgb(255 255 255 / 0.12) 66%, transparent 72%);
+}
+
+@keyframes gira {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.gira {
+  animation: gira 2.4s linear infinite;
+}
+.gira-lento {
+  animation: gira 7s linear infinite;
+}
+
+/* Barras de equalizador */
+@keyframes eq {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.eq > span {
+  transform-origin: bottom;
+  animation: eq 0.9s ease-in-out infinite;
+}
+.eq > span:nth-child(2) {
+  animation-delay: -0.3s;
+}
+.eq > span:nth-child(3) {
+  animation-delay: -0.6s;
+}
+.eq > span:nth-child(4) {
+  animation-delay: -0.15s;
+}
+
+/* Entrada dos elementos dentro de uma seção aberta */
+@keyframes sobe {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+.sobe {
+  animation: sobe 0.6s var(--ease-disco) both;
+  animation-delay: calc(var(--atraso, 0) * 70ms + 80ms);
+}
+
+@keyframes treme {
+  0%,
+  100% {
+    transform: rotate(var(--giro, 0deg));
+  }
+  25% {
+    transform: rotate(calc(var(--giro, 0deg) - 2deg));
+  }
+  75% {
+    transform: rotate(calc(var(--giro, 0deg) + 2deg));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
