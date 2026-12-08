@@ -7,7 +7,7 @@
 
 export const revalidate = 21600;
 
-const USUARIO = "CapJul";
+const USUARIO = "juliocesarcosta-dev";
 const FUSO = "America/Fortaleza"; // São Luís, UTC-3
 const SEIS_HORAS = 21600;
 
