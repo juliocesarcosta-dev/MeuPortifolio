@@ -335,8 +335,8 @@ export function Equipamento() {
 
 const CANAIS = [
   ["E-mail", "juliocesar2006n@hotmail.com", "mailto:juliocesar2006n@hotmail.com", "@"],
-  ["GitHub", "github.com/CapJul", "https://github.com/juliocesarcosta-dev", "</>"],
-  ["LinkedIn", "in/jjuliocesar-silva", "https://www.linkedin.com/in/juliocesarcosta-dev/", "in"],
+  ["GitHub", "github.com/juliocesarcosta-dev", "https://github.com/juliocesarcosta-dev", "</>"],
+  ["LinkedIn", "in/juliocesarcosta-dev", "https://www.linkedin.com/in/juliocesarcosta-dev/", "in"],
   ["Instagram", "@littlejulc", "https://www.instagram.com/littlejulc/", "◎"],
 ];
 
