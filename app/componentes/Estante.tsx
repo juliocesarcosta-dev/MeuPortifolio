@@ -206,7 +206,7 @@ function Home({
             ❯_ terminal <kbd className="rounded bg-tinta/10 px-1.5 py-0.5 text-[10px]">Ctrl K</kbd>
           </button>
           <a
-            href="https://github.com/CapJul"
+            href="https://github.com/juliocesarcosta-dev"
             target="_blank"
             rel="noopener noreferrer"
             className="rounded-full bg-tinta px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-neutral-700"
