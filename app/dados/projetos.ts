@@ -18,7 +18,7 @@ export const ROTULO_STATUS: Record<Status, string> = {
 };
 
 const GH_NARA = "https://github.com/GRUPO-NARA";
-const GH_EU = "https://github.com/CapJul";
+const GH_EU = "https://github.com/juliocesarcosta-dev";
 
 /** Plataformas desenvolvidas pelos squads do NARA (fonte: site.nucleonara.tech). */
 export const projetosNara: Projeto[] = [
