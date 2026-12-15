@@ -334,7 +334,7 @@ export function Equipamento() {
 /* ───────────── CONTATO ───────────── */
 
 const CANAIS = [
-  ["E-mail", "juliocesar2006n@hotmail.com", "mailto:juliocesar2006n@hotmail.com", "@"],
+  ["E-mail", "juliocesar2006n@gmail.com", "mailto:juliocesar2006n@gmail.com", "@"],
   ["GitHub", "github.com/juliocesarcosta-dev", "https://github.com/juliocesarcosta-dev", "</>"],
   ["LinkedIn", "in/juliocesarcosta-dev", "https://www.linkedin.com/in/juliocesarcosta-dev/", "in"],
   ["Instagram", "@littlejulc", "https://www.instagram.com/littlejulc/", "◎"],
